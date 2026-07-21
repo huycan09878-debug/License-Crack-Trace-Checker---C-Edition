@@ -38,3 +38,6 @@ Công cụ có thể đánh dấu cấu hình máy chủ KMS là nghi ngờ nế
  Cơ Chế Quét Bộ Nhớ (Memory Scan): Phần mềm sẽ mở và đọc bộ nhớ của các tiến trình hệ thống như sppsvc.exe, osppsvc.exe và winword.exe. Điều này là bình thường trong quá trình phân tích tính toàn vẹn, nhưng có thể khiến một số phần mềm Anti-Virus bên thứ 3 nghi ngờ.
  Không Có Tính Năng Tự Bảo Vệ: Công cụ này hiện chưa được trang bị cơ chế tự bảo vệ hay chống bị tắt ép buộc (anti-kill). Nếu hệ thống của bạn đang bị kiểm soát bởi một mã độc hoặc công cụ crack tinh vi, chúng có thể chủ động tắt ứng dụng này trước khi nó kịp quét xong.
  Về extra_hashes.txt: trên máy bạn tải về rồi đặt vào thư mục C:\ProgramData\LicenseChecker\extra_hashes.txt 
+IsSensitiveSystemProcess() — loại trừ ~30 tiến trình (hệ thống lõi + nhiều AV phổ biến)
+SafeReadProcessMemory() — check PAGE_NOACCESS/PAGE_GUARD qua VirtualQueryEx trước khi đọc, rẽ nhánh SEH cho MSVC
+Áp dụng vào cả 5 chỗ gọi ReadProcessMemory trong file, cả 3 vòng lặp theo tiến trình
